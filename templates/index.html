@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Disease Detection</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#f4f7f8;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:700px;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.15);
+            text-align:center;
+        }
+
+        h1{
+            color:black;
+            margin-bottom:20px;
+        }
+
+        input[type="file"]{
+            margin:15px;
+        }
+
+        button{
+            background:#f97d2a;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#f97d2a;
+        }
+
+        img{
+            margin-top:25px;
+            width:300px;
+            border-radius:10px;
+            border:2px solid #ddd;
+        }
+
+        .healthy{
+            color:green;
+            margin-top:20px;
+        }
+
+        .unhealthy{
+            color:red;
+            margin-top:20px;
+        }
+
+        .invalid{
+            color:red;
+            margin-top:20px;
+        }
+
+        .info-box{
+        margin-top:20px;
+        padding:15px;
+        background:#f8f9fa;
+        border-left:5px solid #f97d2a;
+        border-radius:8px;
+        text-align:left;
+        line-height:1.6;
+}
+        
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1> Plant Disease Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="image" required>
+
+        <br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+    {% if image_path %}
+        <img src="{{ image_path }}" alt="Uploaded Image">
+    {% endif %}
+
+    {% if result == "Healthy" %}
+        <h2 class="healthy"> Healthy Leaf</h2>
+    {% endif %}
+
+    {% if result == "Unhealthy" %}
+        <h2 class="unhealthy"> Unhealthy Leaf</h2>
+    {% endif %}
+
+    {% if result == "Invalid Leaf Image" %}
+        <h2 class="invalid">⚠ Invalid Leaf Image</h2>
+    {% endif %}
+
+    {% if message %}
+    <div class="info-box">
+        <p>{{ message }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
